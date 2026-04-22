@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+  /* Hide scrollbar for Chrome, Safari, Edge */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for Firefox */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+.main-heading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800; /* or 900 depending on boldness you want */
+    letter-spacing: 0.05em; /* optional: matches your screenshot */
+}
+
+
+
+/* ----------- FADE-UP PARAGRAPH ANIMATION ----------- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Fade-Right (new)               */
+/* ------------------------------ */
+.fade-right {
+  opacity: 0;
+  transform: translateX(-50px); /* start from left */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* ----------- ACTIVE CLASS (added automatically in React) ----------- */
+.show {
+  opacity: 1 !important;
+  transform: translate(0) !important;
+}
+/* Main luxury ring cursor */
+.cursor-circle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #09b1ed; /* luxury gold */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, border-color 0.2s ease;
+  background: transparent;
+  box-shadow: 0 0 12px rgba(195, 149, 119, 0.25);
+}
+
+/* Hover effect (interactive elements) */
+button:hover ~ .cursor-circle,
+a:hover ~ .cursor-circle {
+  transform: translate(-50%, -50%) scale(1.8);
+  border-color: #ffb36b;
+  box-shadow: 0 0 20px rgba(255, 179, 107, 0.6);
+}
+
+/* Optional dark section adaptation */
+.bg-teal .cursor-circle {
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+
+.clip-path-slant {
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
